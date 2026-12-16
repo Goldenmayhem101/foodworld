@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://foodworld.mannohydra.workers.dev/sitemap.xml
