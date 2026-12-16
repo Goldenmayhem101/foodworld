@@ -1,6 +1,8 @@
 // Shared build helpers (copied into each site repo). Plain Node, no dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
+import { adHtml, adsPrivacy, writeAdsTxt } from './ads.mjs';
+import { pathToFileURL } from 'node:url';
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -46,8 +48,9 @@ ${ld}${o.extraHead || ''}
 <button class="iconbtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="icon-menu" aria-hidden="true"></i></button>
 </div><nav class="drawer" id="drawer" aria-label="Menu">${nav}</nav></header>
 <main id="main">
-${o.body}
+${o.body}${url === '/privacy/' && adsPrivacy ? `<div class="wrap" style="max-width:760px">${adsPrivacy}</div>` : ''}
 </main>
+${o.noindex ? '' : adHtml()}
 <footer class="foot"><div class="wrap">
 <div class="fg">
 <div><a class="logo" href="/"><b aria-hidden="true"><i class="icon-${cfg.icon}"></i></b><span>${cfg.logoHtml}</span></a><p style="max-width:36ch;margin:0">${esc(cfg.tagline)}</p></div>
@@ -67,6 +70,7 @@ ${cfg.analytics || ''}
   }
 
   function finish() {
+    writeAdsTxt(pathToFileURL(cfg.root + path.sep));
     out('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + pages.map(u => `<url><loc>${cfg.origin}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
     out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${cfg.origin}/sitemap.xml\n`);
   }

@@ -20,6 +20,12 @@
   // "/" jumps to the home page search
   document.addEventListener('keydown', function (e) { var h = document.querySelector('.hero .searchbox input'); if (e.key === '/' && h && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); h.focus(); } });
 
+  // hero search button opens the full filtered list
+  [].forEach.call(document.querySelectorAll('.sbtn'), function (b) {
+    var inp = b.parentNode.querySelector('input');
+    b.addEventListener('click', function () { location.href = P + b.dataset.go + (inp.value.trim() ? '?q=' + encodeURIComponent(inp.value.trim()) : ''); });
+  });
+
   // favorites
   api.favs = function () { return get('fav', []); };
   api.toggleFav = function (slug) { var f = api.favs(), i = f.indexOf(slug); if (i < 0) f.push(slug); else f.splice(i, 1); set('fav', f); return i < 0; };

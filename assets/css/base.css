@@ -71,6 +71,32 @@ nav.main a:hover,nav.main a[aria-current]{background:var(--soft);color:var(--tex
 /* icon tiles: --h sets the colour */
 .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:13px;font-size:23px;background:color-mix(in srgb,var(--h,var(--accent)) 14%,var(--card));color:var(--h,var(--accent))}
 
+/* search button */
+.hero .searchbox.has-btn input[type=search]{padding-right:118px}
+.sbtn{position:absolute;right:8px;top:8px;height:46px;padding:0 20px}
+/* round shortcuts */
+.rounds{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
+.round{flex:1 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem;text-align:center}
+.round .ic{width:84px;height:84px;font-size:36px;border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--h,var(--accent)) 30%,var(--card)),color-mix(in srgb,var(--h,var(--accent)) 9%,var(--card)));box-shadow:var(--shadow);transition:transform .15s}
+.round:hover .ic{transform:translateY(-4px) scale(1.04)}
+/* big feature + side list */
+.lede{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+.feature{display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;padding:30px;border-radius:24px;text-decoration:none;position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--h,var(--accent)) 92%,#000),color-mix(in srgb,var(--h,var(--accent)) 38%,#000));box-shadow:var(--lift)}
+.feature>i{position:absolute;right:-24px;top:-22px;font-size:230px;opacity:.14}
+.feature .kick{font:800 .74rem var(--body);letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.18);align-self:flex-start;padding:5px 11px;border-radius:99px;margin-bottom:12px}
+.feature h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 10px;position:relative}
+.feature p{opacity:.9;max-width:52ch;margin:0 0 14px;position:relative}
+.feature .meta{color:#fff;opacity:.92}
+.feature:hover{filter:brightness(1.07)}
+.list{list-style:none;margin:0;padding:6px 18px;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow);counter-reset:n}
+.list li{border-bottom:1px solid var(--line);counter-increment:n}.list li:last-child{border:0}
+.list a{display:flex;gap:14px;align-items:center;padding:14px 0;text-decoration:none;color:var(--text)}
+.list a::before{content:counter(n);font:800 1.3rem var(--display);color:var(--accent);min-width:1.2em}
+.list b{display:block;font-weight:700;line-height:1.35}.list small{color:var(--muted)}
+.list a:hover b{color:var(--accent-text)}
+@media(max-width:860px){.lede{grid-template-columns:minmax(0,1fr)}.feature{min-height:300px;padding:22px}}
+@media(max-width:560px){.hero .searchbox.has-btn input[type=search]{padding-right:66px}.sbtn{padding:0 13px;top:5px;right:5px}.sbtn span{display:none}.round{flex-basis:78px}.round .ic{width:68px;height:68px;font-size:29px}}
+
 /* sections */
 section.block{padding:30px 0}
 .sh{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
@@ -155,3 +181,11 @@ footer.foot{margin-top:48px;border-top:1px solid var(--line);background:var(--su
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{header.top,footer.foot,.noprint,.favbtn,.searchbox{display:none!important}body{background:#fff;color:#000}.panel,.card{border:0;box-shadow:none;padding:0}a{color:#000;text-decoration:none}}
+
+/* ad space: one quiet, labelled block above the footer */
+.adslot{max-width:728px;margin:36px auto 0;padding:0 20px;text-align:center;clear:both}
+.adslot .adbar{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.adslot button{background:none;border:0;padding:6px 0;font:inherit;text-transform:none;letter-spacing:0;text-decoration:underline;cursor:pointer;color:inherit}
+.adslot.off .adbar{justify-content:center;gap:12px;text-transform:none;letter-spacing:0}
+.adslot.off ins{display:none}
+.adslot ins[data-ad-status="unfilled"]{display:none!important}
