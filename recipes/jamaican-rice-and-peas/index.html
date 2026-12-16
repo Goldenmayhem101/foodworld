@@ -10,17 +10,20 @@
 <meta property="og:title" content="Jamaican Rice and Peas recipe | FoodWorld"><meta property="og:description" content="Coconut rice with red kidney beans, thyme and allspice, the classic Sunday side. Serves 6, ready in 60 minutes."><meta property="og:type" content="article"><meta property="og:url" content="https://foodworld.mannohydra.workers.dev/recipes/jamaican-rice-and-peas/"><meta property="og:site_name" content="FoodWorld">
 <meta name="theme-color" content="#d9600f">
 <script>(function(){try{var t=JSON.parse(localStorage.getItem('fw:theme')||'null');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/lucide.css">
 <link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Jamaican Rice and Peas","description":"Coconut rice with red kidney beans, thyme and allspice, the classic Sunday side.","recipeCuisine":"Jamaican","recipeCategory":"Main course","prepTime":"PT10M","cookTime":"PT50M","totalTime":"PT1H","recipeYield":"6 servings","recipeIngredient":["1 can (15 oz) red kidney beans, with their liquid","1 can (13.5 oz) coconut milk","2 cup long-grain rice, rinsed until the water runs clearer","1.5 cup water","2 sprig fresh thyme","2 stalk scallions, bruised","3 clove garlic, crushed","6 whole allspice berries (pimento)","1 whole scotch bonnet pepper, left whole","1 tsp salt"],"recipeInstructions":[{"@type":"HowToStep","text":"Put the beans with their liquid, coconut milk, water, garlic, thyme, scallions, allspice, the whole scotch bonnet and salt in a medium pot. Bring to a boil."},{"@type":"HowToStep","text":"Stir in the rinsed rice once, then return to a boil."},{"@type":"HowToStep","text":"Turn the heat to its lowest setting, cover tightly and cook 20 to 25 minutes. Do not lift the lid for the first 15 minutes."},{"@type":"HowToStep","text":"Turn off the heat and let it rest, covered, for 10 minutes."},{"@type":"HowToStep","text":"Carefully lift out the whole pepper (do not burst it), the thyme stalks and scallions. Fluff with a fork and serve."}],"suitableForDiet":"https://schema.org/VeganDiet"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="/" aria-label="FoodWorld home"><b aria-hidden="true">🍲</b>Food<em>World</em></a>
-<div class="searchbox"><input type="search" placeholder="Search recipes or ingredients" aria-label="Search FoodWorld" autocomplete="off"><div class="qres" role="listbox"></div></div>
+<a class="logo" href="/" aria-label="FoodWorld home"><b aria-hidden="true"><i class="icon-chef-hat"></i></b><span>Food<em>World</em></span></a>
 <nav class="main" aria-label="Main"><a href="/recipes/" aria-current="page">Recipes</a><a href="/kitchen/">What's in my kitchen?</a><a href="/shopping-list/">Shopping list</a><a href="/favorites/">Favorites</a></nav>
+<div class="searchbox"><i class="icon-search" aria-hidden="true"></i><input type="search" placeholder="Search" aria-label="Search FoodWorld" autocomplete="off"><div class="qres" role="listbox"></div></div>
 <button class="iconbtn" id="themebtn" type="button" aria-label="Switch theme"></button>
-</div></header>
+<button class="iconbtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="icon-menu" aria-hidden="true"></i></button>
+</div><nav class="drawer" id="drawer" aria-label="Menu"><a href="/recipes/" aria-current="page">Recipes</a><a href="/kitchen/">What's in my kitchen?</a><a href="/shopping-list/">Shopping list</a><a href="/favorites/">Favorites</a></nav></header>
 <main id="main">
 <div class="wrap" id="recipe-page" data-slug="jamaican-rice-and-peas"><div class="crumbs"><a href="/">Home</a> / <a href="/recipes/">Recipes</a> / <a href="/recipes/?c=Jamaican">Jamaican</a></div>
 <div class="rhead"><div><span class="badge">Jamaican</span><h1>Jamaican Rice and Peas</h1><p class="lead">Coconut rice with red kidney beans, thyme and allspice, the classic Sunday side.</p>
@@ -33,10 +36,12 @@
 <div class="panel noprint"><h3>More Jamaican recipes</h3><p><a href="/recipes/jamaican-brown-stew-chicken/">Brown Stew Chicken</a></p><p><a href="/recipes/oven-jerk-chicken/">Oven Jerk Chicken</a></p><p><a href="/recipes/ackee-and-saltfish/">Ackee and Saltfish</a></p></div></aside></div></div>
 </main>
 <footer class="foot"><div class="wrap">
-<p><strong>FoodWorld</strong> &mdash; Simple world recipes with honest food-safety notes.</p>
-<p>Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.</p>
-<p><a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
-<p>&copy; 2026 FoodWorld</p>
+<div class="fg">
+<div><a class="logo" href="/"><b aria-hidden="true"><i class="icon-chef-hat"></i></b><span>Food<em>World</em></span></a><p style="max-width:36ch;margin:0">Simple world recipes with honest food-safety notes.</p></div>
+<div><h5>Explore</h5><ul><li><a href="/recipes/">Recipes</a></li><li><a href="/kitchen/">What's in my kitchen?</a></li><li><a href="/shopping-list/">Shopping list</a></li><li><a href="/favorites/">Favorites</a></li></ul></div>
+<div><h5>Site</h5><ul><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
+</div>
+<div class="legal"><p>Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.</p><span>&copy; 2026 FoodWorld</span></div>
 </div></footer>
 <script>window.SITE={key:'fw',prefix:'',slug:"jamaican-rice-and-peas"};</script>
 <script src="/assets/js/data.js"></script>

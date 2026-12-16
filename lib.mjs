@@ -31,25 +31,30 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:type" content="${o.ogType || 'website'}"><meta property="og:url" content="${canon}"><meta property="og:site_name" content="${esc(cfg.name)}">
 <meta name="theme-color" content="${cfg.themeColor}">
 <script>(function(){try{var t=JSON.parse(localStorage.getItem('${cfg.key}:theme')||'null');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?${cfg.fonts}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/lucide.css">
 <link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">
 ${ld}${o.extraHead || ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="/" aria-label="${esc(cfg.name)} home"><b aria-hidden="true">${cfg.mark}</b>${cfg.logoHtml}</a>
-<div class="searchbox"><input type="search" placeholder="${esc(cfg.searchPlaceholder)}" aria-label="Search ${esc(cfg.name)}" autocomplete="off"><div class="qres" role="listbox"></div></div>
+<a class="logo" href="/" aria-label="${esc(cfg.name)} home"><b aria-hidden="true"><i class="icon-${cfg.icon}"></i></b><span>${cfg.logoHtml}</span></a>
 <nav class="main" aria-label="Main">${nav}</nav>
+<div class="searchbox"><i class="icon-search" aria-hidden="true"></i><input type="search" placeholder="Search" aria-label="Search ${esc(cfg.name)}" autocomplete="off"><div class="qres" role="listbox"></div></div>
 <button class="iconbtn" id="themebtn" type="button" aria-label="Switch theme"></button>
-</div></header>
+<button class="iconbtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="icon-menu" aria-hidden="true"></i></button>
+</div><nav class="drawer" id="drawer" aria-label="Menu">${nav}</nav></header>
 <main id="main">
 ${o.body}
 </main>
 <footer class="foot"><div class="wrap">
-<p><strong>${esc(cfg.name)}</strong> &mdash; ${esc(cfg.tagline)}</p>
-<p>${cfg.disclaimer}</p>
-<p><a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
-<p>&copy; 2026 ${esc(cfg.name)}</p>
+<div class="fg">
+<div><a class="logo" href="/"><b aria-hidden="true"><i class="icon-${cfg.icon}"></i></b><span>${cfg.logoHtml}</span></a><p style="max-width:36ch;margin:0">${esc(cfg.tagline)}</p></div>
+<div><h5>Explore</h5><ul>${cfg.nav.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
+<div><h5>Site</h5><ul><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
+</div>
+<div class="legal"><p>${cfg.disclaimer}</p><span>&copy; 2026 ${esc(cfg.name)}</span></div>
 </div></footer>
 <script>window.SITE={key:'${cfg.key}',prefix:'',slug:${o.slug ? JSON.stringify(o.slug) : 'null'}};</script>
 <script src="/assets/js/data.js"></script>

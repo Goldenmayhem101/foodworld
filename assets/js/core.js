@@ -10,9 +10,15 @@
 
   // theme
   var tb = document.getElementById('themebtn');
-  function paint() { var t = document.documentElement.dataset.theme; if (tb) { tb.textContent = t === 'dark' ? '☀' : '☾'; tb.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); } }
+  function paint() { var t = document.documentElement.dataset.theme; if (tb) { tb.innerHTML = '<i class="icon-' + (t === 'dark' ? 'sun' : 'moon') + '" aria-hidden="true"></i>'; tb.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); } }
   if (tb) tb.addEventListener('click', function () { var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; set('theme', t); paint(); });
   paint();
+
+  // mobile menu
+  var mb = document.getElementById('menubtn'), dr = document.getElementById('drawer');
+  if (mb && dr) mb.addEventListener('click', function () { mb.setAttribute('aria-expanded', dr.classList.toggle('on')); });
+  // "/" jumps to the home page search
+  document.addEventListener('keydown', function (e) { var h = document.querySelector('.hero .searchbox input'); if (e.key === '/' && h && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); h.focus(); } });
 
   // favorites
   api.favs = function () { return get('fav', []); };
@@ -28,7 +34,7 @@
   // card builder (used by list pages)
   api.card = function (it) {
     return '<article class="card"><button class="favbtn" data-slug="' + esc(it.slug) + '" aria-pressed="false"></button>' +
-      (it.tile ? '<div class="tile" aria-hidden="true">' + it.tile + '</div>' : '') +
+      (it.tile ? '<div class="tile" style="--h:' + esc(it.hue || '') + '" aria-hidden="true"><i class="icon-' + it.tile + '"></i></div>' : '') +
       '<a class="cl" href="' + P + it.url + '"><span class="badge">' + esc(it.cat) + '</span><h3>' + esc(it.title) + '</h3><p>' + esc(it.desc || '') + '</p>' +
       (it.meta ? '<div class="meta">' + it.meta + '</div>' : '') + '</a></article>';
   };

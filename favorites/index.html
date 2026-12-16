@@ -10,25 +10,30 @@
 <meta property="og:title" content="Favorite recipes | FoodWorld"><meta property="og:description" content="Your saved FoodWorld recipes, stored on this device."><meta property="og:type" content="website"><meta property="og:url" content="https://foodworld.mannohydra.workers.dev/favorites/"><meta property="og:site_name" content="FoodWorld">
 <meta name="theme-color" content="#d9600f">
 <script>(function(){try{var t=JSON.parse(localStorage.getItem('fw:theme')||'null');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/lucide.css">
 <link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="/" aria-label="FoodWorld home"><b aria-hidden="true">🍲</b>Food<em>World</em></a>
-<div class="searchbox"><input type="search" placeholder="Search recipes or ingredients" aria-label="Search FoodWorld" autocomplete="off"><div class="qres" role="listbox"></div></div>
+<a class="logo" href="/" aria-label="FoodWorld home"><b aria-hidden="true"><i class="icon-chef-hat"></i></b><span>Food<em>World</em></span></a>
 <nav class="main" aria-label="Main"><a href="/recipes/">Recipes</a><a href="/kitchen/">What's in my kitchen?</a><a href="/shopping-list/">Shopping list</a><a href="/favorites/" aria-current="page">Favorites</a></nav>
+<div class="searchbox"><i class="icon-search" aria-hidden="true"></i><input type="search" placeholder="Search" aria-label="Search FoodWorld" autocomplete="off"><div class="qres" role="listbox"></div></div>
 <button class="iconbtn" id="themebtn" type="button" aria-label="Switch theme"></button>
-</div></header>
+<button class="iconbtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="icon-menu" aria-hidden="true"></i></button>
+</div><nav class="drawer" id="drawer" aria-label="Menu"><a href="/recipes/">Recipes</a><a href="/kitchen/">What's in my kitchen?</a><a href="/shopping-list/">Shopping list</a><a href="/favorites/" aria-current="page">Favorites</a></nav></header>
 <main id="main">
 <div class="wrap"><div class="crumbs"><a href="/">Home</a> / Favorites</div><h1>Favorite recipes</h1><div class="grid" id="favs"></div></div>
 </main>
 <footer class="foot"><div class="wrap">
-<p><strong>FoodWorld</strong> &mdash; Simple world recipes with honest food-safety notes.</p>
-<p>Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.</p>
-<p><a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
-<p>&copy; 2026 FoodWorld</p>
+<div class="fg">
+<div><a class="logo" href="/"><b aria-hidden="true"><i class="icon-chef-hat"></i></b><span>Food<em>World</em></span></a><p style="max-width:36ch;margin:0">Simple world recipes with honest food-safety notes.</p></div>
+<div><h5>Explore</h5><ul><li><a href="/recipes/">Recipes</a></li><li><a href="/kitchen/">What's in my kitchen?</a></li><li><a href="/shopping-list/">Shopping list</a></li><li><a href="/favorites/">Favorites</a></li></ul></div>
+<div><h5>Site</h5><ul><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
+</div>
+<div class="legal"><p>Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.</p><span>&copy; 2026 FoodWorld</span></div>
 </div></footer>
 <script>window.SITE={key:'fw',prefix:'',slug:null};</script>
 <script src="/assets/js/data.js"></script>

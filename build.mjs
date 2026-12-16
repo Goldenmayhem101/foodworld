@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const ORIGIN = process.env.SITE_URL || 'https://foodworld.mannohydra.workers.dev';
 const cfg = {
-  root, origin: ORIGIN, name: 'FoodWorld', key: 'fw', themeColor: '#d9600f', mark: '\u{1F372}',
+  root, origin: ORIGIN, name: 'FoodWorld', key: 'fw', themeColor: '#d9600f', icon: 'chef-hat', fonts: 'family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800',
   logoHtml: 'Food<em>World</em>', searchPlaceholder: 'Search recipes or ingredients',
   tagline: 'Simple world recipes with honest food-safety notes.',
   disclaimer: 'Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.',
@@ -21,31 +21,41 @@ const recipes = RAW.map(r => ({ ...r, ing: r.ing.map(s => { const [q, u, n, k, s
 const iso = m => 'PT' + (m >= 60 ? Math.floor(m / 60) + 'H' : '') + (m % 60 ? (m % 60) + 'M' : '');
 const total = r => r.prep + r.cook;
 const dietLabel = r => r.tags.includes('vegan') ? 'Vegan' : r.tags.includes('vegetarian') ? 'Vegetarian' : '';
-const meta = r => `<span>⏱ ${total(r)} min</span><span>\u{1F37D} Serves ${r.serves}</span>${dietLabel(r) ? `<span>\u{1F331} ${dietLabel(r)}</span>` : ''}`;
+const meta = r => `<span><i class="icon-clock" aria-hidden="true"></i>${total(r)} min</span><span><i class="icon-users" aria-hidden="true"></i>Serves ${r.serves}</span>${dietLabel(r) ? `<span><i class="icon-leaf" aria-hidden="true"></i>${dietLabel(r)}</span>` : ''}`;
+const LOOK = { Jamaican: ['flame', '#d9480f'], American: ['beef', '#c2410c'], African: ['soup', '#b45309'], Asian: ['utensils', '#be123c'], European: ['wheat', '#a16207'], Budget: ['salad', '#2f8a52'] };
 
 // data.js for the browser
-const index = recipes.map(r => ({ slug: r.slug, title: r.title, cat: r.cuisine, url: `/recipes/${r.slug}/`, desc: r.desc, tile: r.emoji, meta: meta(r), text: r.ing.map(i => i.n + ' ' + i.k).join(' ') + ' ' + r.tags.join(' ') }));
+const index = recipes.map(r => ({ slug: r.slug, title: r.title, cat: r.cuisine, url: `/recipes/${r.slug}/`, desc: r.desc, tile: LOOK[r.cuisine][0], hue: LOOK[r.cuisine][1], meta: meta(r), text: r.ing.map(i => i.n + ' ' + i.k).join(' ') + ' ' + r.tags.join(' ') }));
 site.out('assets/js/data.js', `window.SITE_INDEX=${JSON.stringify(index)};window.FW_RECIPES=${JSON.stringify(recipes.map(r => ({ slug: r.slug, title: r.title, cuisine: r.cuisine, serves: r.serves, ing: r.ing })))};`);
 
-const staticCard = (r, i) => `<article class="card" data-cuisine="${r.cuisine}" data-time="${total(r)}" data-tags="${r.tags.join(' ')}" data-text="${esc(index[i].title.toLowerCase() + ' ' + index[i].text.toLowerCase())}"><button class="favbtn" data-slug="${r.slug}" aria-pressed="false"></button><div class="tile" aria-hidden="true">${r.emoji}</div><a class="cl" href="/recipes/${r.slug}/"><span class="badge">${r.cuisine}</span><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="meta">${meta(r)}</div></a></article>`;
+const staticCard = (r, i) => `<article class="card" data-cuisine="${r.cuisine}" data-time="${total(r)}" data-tags="${r.tags.join(' ')}" data-text="${esc(index[i].title.toLowerCase() + ' ' + index[i].text.toLowerCase())}"><button class="favbtn" data-slug="${r.slug}" aria-pressed="false"></button><div class="tile" style="--h:${LOOK[r.cuisine][1]}" aria-hidden="true"><i class="icon-${LOOK[r.cuisine][0]}"></i></div><a class="cl" href="/recipes/${r.slug}/"><span class="badge">${r.cuisine}</span><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="meta">${meta(r)}</div></a></article>`;
 
 // ---------- home
 const featured = ['jamaican-rice-and-peas', 'oven-jerk-chicken', 'west-african-jollof-rice', 'classic-beef-burgers', 'chana-masala', 'shakshuka'].map(s => recipes.findIndex(r => r.slug === s));
 site.out('index.html', site.shell({
   url: '/', title: 'FoodWorld: 30 world recipes, ingredient matcher and shopping list', desc: 'Cook Jamaican, American, African, Asian and European recipes. Adjust servings, find recipes from what is in your kitchen and build a shopping list.',
-  body: `<section class="hero"><div class="wrap"><h1>Cook the world, <em>one pot</em> at a time</h1><p class="lead">${recipes.length} recipes with clear steps, storage tips and food-safety notes. Change the servings, save favorites and build a shopping list.</p>
-<div class="searchbox"><input type="search" placeholder="Try &quot;chicken&quot;, &quot;rice&quot; or &quot;jerk&quot;" aria-label="Search recipes" autocomplete="off"><div class="qres"></div></div>
-<div class="chips"><a class="btn" href="/kitchen/">What's in my kitchen?</a><a class="btn alt" href="/recipes/">Browse all recipes</a></div></div></section>
-<section class="block"><div class="wrap"><h2>Cuisines</h2><div class="cuisines">${CUISINES.map(c => `<a class="cuisine" href="/recipes/?c=${c}"><span>${EMOJI[c]}</span>${c}<small>${recipes.filter(r => r.cuisine === c).length} recipes</small></a>`).join('')}</div></div></section>
-<section class="block"><div class="wrap"><h2>Popular right now</h2><div class="grid">${featured.map(i => staticCard(recipes[i], i)).join('')}</div></div></section>
-<section class="block hidden"><div class="wrap"><h2>Recently viewed</h2><div class="grid" id="recent"></div></div></section>`, scripts: ['/assets/js/app.js'],
+  body: `<section class="hero"><div class="wrap hgrid"><div>
+<div class="pill"><i class="icon-sparkles" aria-hidden="true"></i>${recipes.length} free recipes. No sign-up.</div>
+<h1>Cook the world, <em>one pot</em> at a time</h1><p class="lead">Jamaican, American, African, Asian and European dishes with clear steps, storage tips and food-safety notes.</p>
+<div class="searchbox"><i class="icon-search" aria-hidden="true"></i><input type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes" autocomplete="off"><div class="qres"></div></div>
+<div class="try"><span>Try:</span><a href="/recipes/?q=chicken">Chicken</a><a href="/recipes/?q=rice">Rice</a><a href="/recipes/?c=Jamaican">Jamaican</a><a href="/kitchen/">What's in my kitchen?</a></div>
+<div class="trust"><span><i class="icon-users" aria-hidden="true"></i>Scale the servings</span><span><i class="icon-shopping-cart" aria-hidden="true"></i>Build a shopping list</span><span><i class="icon-shield-check" aria-hidden="true"></i>Food-safety notes</span></div></div>
+<div class="vis" aria-hidden="true">
+<div class="fc fc1"><h4><span class="ic"><i class="icon-refrigerator"></i></span>What's in my kitchen?</h4><div class="row"><i class="icon-check"></i>Chicken</div><div class="row"><i class="icon-check"></i>Rice</div><div class="row"><i class="icon-check"></i>Coconut milk</div><div class="meter"><i style="width:70%"></i></div><div class="mini"><span>Matching recipes</span><span>Fewest missing first</span></div></div>
+<div class="fc fc2"><h4><span class="ic" style="--h:#be123c"><i class="icon-users"></i></span>Servings</h4><div class="big">6 <small>people</small></div><div class="meter"><i style="width:50%"></i></div><div class="mini"><span>Amounts update as you go</span></div></div>
+<div class="fc fc3"><h4><span class="ic" style="--h:#2f8a52"><i class="icon-shopping-cart"></i></span>Shopping list</h4><div class="row"><i class="icon-check"></i>Kidney beans<small>1 can</small></div><div class="row"><i class="icon-check"></i>Fresh thyme<small>2 sprigs</small></div></div>
+</div></div></section>
+<section class="block"><div class="wrap"><div class="sh"><div><h2>Popular right now</h2><p>Good places to start.</p></div><a href="/recipes/">All ${recipes.length} recipes <i class="icon-arrow-right" aria-hidden="true"></i></a></div><div class="grid">${featured.map(i => staticCard(recipes[i], i)).join('')}</div></div></section>
+<section class="block"><div class="wrap"><div class="sh"><div><h2>Cuisines</h2><p>Pick a kitchen.</p></div></div><div class="cats cz">${CUISINES.map(c => `<a class="cat" style="--h:${LOOK[c][1]}" href="/recipes/?c=${c}"><span class="ic"><i class="icon-${LOOK[c][0]}" aria-hidden="true"></i></span><b>${c}</b><small>${recipes.filter(r => r.cuisine === c).length} recipes</small></a>`).join('')}</div></div></section>
+<section class="block hidden"><div class="wrap"><div class="sh"><h2>Recently viewed</h2></div><div class="grid" id="recent"></div></div></section>
+<section class="block"><div class="wrap why"><div><i class="icon-list-checks" aria-hidden="true"></i><b>Clear steps</b><p>Quantities, times and numbered steps, with storage advice on every recipe.</p></div><div><i class="icon-smartphone" aria-hidden="true"></i><b>Built for phones</b><p>Light pages that stay readable while you cook, with tick-off ingredients.</p></div><div><i class="icon-lock" aria-hidden="true"></i><b>No account</b><p>Favorites and lists are saved in your own browser.</p></div></div></section>`, scripts: ['/assets/js/app.js'],
 }));
 
 // ---------- recipes list
 site.out('recipes/index.html', site.shell({
   url: '/recipes/', title: 'All recipes | FoodWorld', desc: 'Browse all 30 FoodWorld recipes. Filter by cuisine, diet and cooking time.',
   body: `<div class="wrap"><div class="crumbs"><a href="/">Home</a> / Recipes</div><h1>All recipes</h1>
-<div class="chips" id="cchips"><button class="chip" data-c="">All</button>${CUISINES.map(c => `<button class="chip" data-c="${c}">${EMOJI[c]} ${c}</button>`).join('')}</div>
+<div class="chips" id="cchips"><button class="chip" data-c="">All</button>${CUISINES.map(c => `<button class="chip" data-c="${c}"><i class="icon-${LOOK[c][0]}" aria-hidden="true"></i>${c}</button>`).join('')}</div>
 <div class="tools"><input type="search" id="rq" placeholder="Filter by name or ingredient" aria-label="Filter recipes"><select id="rd" aria-label="Diet"><option value="">Any diet</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><select id="rt" aria-label="Total time"><option value="0">Any time</option><option value="30">Under 30 min</option><option value="45">Under 45 min</option><option value="60">Under 1 hour</option></select><strong id="rcount"></strong></div>
 <div class="grid" id="recipe-list">${recipes.map(staticCard).join('')}</div><div id="rnone" class="empty hidden">No recipes match those filters.</div></div>`, scripts: ['/assets/js/app.js'],
 }));

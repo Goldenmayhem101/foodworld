@@ -10,17 +10,20 @@
 <meta property="og:title" content="Chicken Noodle Soup recipe | FoodWorld"><meta property="og:description" content="Comforting homemade soup with tender chicken, vegetables and egg noodles. Serves 6, ready in 50 minutes."><meta property="og:type" content="article"><meta property="og:url" content="https://foodworld.mannohydra.workers.dev/recipes/chicken-noodle-soup/"><meta property="og:site_name" content="FoodWorld">
 <meta name="theme-color" content="#d9600f">
 <script>(function(){try{var t=JSON.parse(localStorage.getItem('fw:theme')||'null');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/lucide.css">
 <link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Chicken Noodle Soup","description":"Comforting homemade soup with tender chicken, vegetables and egg noodles.","recipeCuisine":"American","recipeCategory":"Main course","prepTime":"PT15M","cookTime":"PT35M","totalTime":"PT50M","recipeYield":"6 servings","recipeIngredient":["1 lb boneless chicken thighs or breasts","1 tbsp oil","1 medium onion, diced","2 medium carrots, sliced","2 stalk celery, sliced","3 clove garlic, minced","8 cup low-sodium chicken broth","2 sprig fresh thyme","1 whole bay leaf","4 oz egg noodles (about 2 cups)","1 tsp salt","0.5 tsp black pepper"],"recipeInstructions":[{"@type":"HowToStep","text":"Heat the oil in a large pot. Cook the onion, carrots and celery 5 minutes. Add the garlic for 1 minute."},{"@type":"HowToStep","text":"Pour in the broth and add the chicken, thyme and bay leaf. Bring to a boil, then simmer 15 to 20 minutes until the chicken reaches 165°F (74°C)."},{"@type":"HowToStep","text":"Lift out the chicken and shred it. Discard the bay leaf and thyme stalks."},{"@type":"HowToStep","text":"Add the noodles and simmer 6 to 8 minutes until tender."},{"@type":"HowToStep","text":"Return the chicken to the pot, season with salt and pepper and serve."}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="/" aria-label="FoodWorld home"><b aria-hidden="true">🍲</b>Food<em>World</em></a>
-<div class="searchbox"><input type="search" placeholder="Search recipes or ingredients" aria-label="Search FoodWorld" autocomplete="off"><div class="qres" role="listbox"></div></div>
+<a class="logo" href="/" aria-label="FoodWorld home"><b aria-hidden="true"><i class="icon-chef-hat"></i></b><span>Food<em>World</em></span></a>
 <nav class="main" aria-label="Main"><a href="/recipes/" aria-current="page">Recipes</a><a href="/kitchen/">What's in my kitchen?</a><a href="/shopping-list/">Shopping list</a><a href="/favorites/">Favorites</a></nav>
+<div class="searchbox"><i class="icon-search" aria-hidden="true"></i><input type="search" placeholder="Search" aria-label="Search FoodWorld" autocomplete="off"><div class="qres" role="listbox"></div></div>
 <button class="iconbtn" id="themebtn" type="button" aria-label="Switch theme"></button>
-</div></header>
+<button class="iconbtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false"><i class="icon-menu" aria-hidden="true"></i></button>
+</div><nav class="drawer" id="drawer" aria-label="Menu"><a href="/recipes/" aria-current="page">Recipes</a><a href="/kitchen/">What's in my kitchen?</a><a href="/shopping-list/">Shopping list</a><a href="/favorites/">Favorites</a></nav></header>
 <main id="main">
 <div class="wrap" id="recipe-page" data-slug="chicken-noodle-soup"><div class="crumbs"><a href="/">Home</a> / <a href="/recipes/">Recipes</a> / <a href="/recipes/?c=American">American</a></div>
 <div class="rhead"><div><span class="badge">American</span><h1>Chicken Noodle Soup</h1><p class="lead">Comforting homemade soup with tender chicken, vegetables and egg noodles.</p>
@@ -33,10 +36,12 @@
 <div class="panel noprint"><h3>More American recipes</h3><p><a href="/recipes/classic-beef-burgers/">Classic Beef Burgers</a></p><p><a href="/recipes/stovetop-mac-and-cheese/">Stovetop Mac and Cheese</a></p><p><a href="/recipes/buttermilk-pancakes/">Buttermilk Pancakes</a></p></div></aside></div></div>
 </main>
 <footer class="foot"><div class="wrap">
-<p><strong>FoodWorld</strong> &mdash; Simple world recipes with honest food-safety notes.</p>
-<p>Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.</p>
-<p><a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
-<p>&copy; 2026 FoodWorld</p>
+<div class="fg">
+<div><a class="logo" href="/"><b aria-hidden="true"><i class="icon-chef-hat"></i></b><span>Food<em>World</em></span></a><p style="max-width:36ch;margin:0">Simple world recipes with honest food-safety notes.</p></div>
+<div><h5>Explore</h5><ul><li><a href="/recipes/">Recipes</a></li><li><a href="/kitchen/">What's in my kitchen?</a></li><li><a href="/shopping-list/">Shopping list</a></li><li><a href="/favorites/">Favorites</a></li></ul></div>
+<div><h5>Site</h5><ul><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
+</div>
+<div class="legal"><p>Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.</p><span>&copy; 2026 FoodWorld</span></div>
 </div></footer>
 <script>window.SITE={key:'fw',prefix:'',slug:"chicken-noodle-soup"};</script>
 <script src="/assets/js/data.js"></script>
