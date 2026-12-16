@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T14:46:30.768Z",
+ "updated": "2026-12-16T22:34:51.813Z",
  "items": [
   {
    "title": "Grape Jelly Meatballs",
@@ -16,11 +16,25 @@
    "date": "2026-12-15T17:05:48.000Z"
   },
   {
+   "title": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk",
+   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/amys-kitchen-llc-recalls-gluten-free-breakfast-tofu-scramble-wrap-due-undeclared-milk",
+   "source": "US FDA",
+   "topic": "Food recall",
+   "date": "2026-12-15T16:32:00.000Z"
+  },
+  {
    "title": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk",
    "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/rize-hope-recalls-three-chocolate-bar-flavors-because-undeclared-milk",
    "source": "US FDA",
    "topic": "Food recall",
    "date": "2026-12-15T00:41:00.000Z"
+  },
+  {
+   "title": "Flowers Foods Issues Recall of Select Products Due to Possible Foreign Matter Contamination",
+   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/flowers-foods-issues-recall-select-products-due-possible-foreign-matter-contamination",
+   "source": "US FDA",
+   "topic": "Food recall",
+   "date": "2026-12-14T19:58:00.000Z"
   },
   {
    "title": "Bacon-Wrapped Air Fryer Pork Tenderloin",
@@ -86,13 +100,6 @@
    "date": "2026-12-09T05:11:10.000Z"
   },
   {
-   "title": "ZENITH FOODS LLC ISSUES ALERT ON UNEVISCERATED “BAKREU DRIED GOBY”",
-   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zenith-foods-llc-issues-alert-uneviscerated-bakreu-dried-goby",
-   "source": "US FDA",
-   "topic": "Food recall",
-   "date": "2026-12-09T05:00:00.000Z"
-  },
-  {
    "title": "ZENITH FOODS LLC ISSUES ALERT ON UNEVISCERATED “BAKREU DRIED TARANKA WITH CAVIAR”",
    "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zenith-foods-llc-issues-alert-uneviscerated-bakreu-dried-taranka-caviar",
    "source": "US FDA",
@@ -100,15 +107,22 @@
    "date": "2026-12-09T05:00:00.000Z"
   },
   {
-   "title": "Sunflower Food Company Recalls Rabbit Creek Premium Butterscotch Cookie Mix due to Undeclared Peanut",
-   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sunflower-food-company-recalls-rabbit-creek-premium-butterscotch-cookie-mix-due-undeclared-peanut",
+   "title": "Zenith Foods LLC Issues Alert on Uneviscerated “BAKREU Dried Goby”",
+   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/zenith-foods-llc-issues-alert-uneviscerated-bakreu-dried-goby",
+   "source": "US FDA",
+   "topic": "Food recall",
+   "date": "2026-12-09T05:00:00.000Z"
+  },
+  {
+   "title": "Post Consumer Brands Recalls Select Cereal Products Due to Potential Health Risk",
+   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/post-consumer-brands-recalls-select-cereal-products-due-potential-health-risk",
    "source": "US FDA",
    "topic": "Food recall",
    "date": "2026-12-07T05:00:00.000Z"
   },
   {
-   "title": "Post Consumer Brands Recalls Select Cereal Products Due to Potential Health Risk",
-   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/post-consumer-brands-recalls-select-cereal-products-due-potential-health-risk",
+   "title": "Sunflower Food Company Recalls Rabbit Creek Premium Butterscotch Cookie Mix due to Undeclared Peanut",
+   "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sunflower-food-company-recalls-rabbit-creek-premium-butterscotch-cookie-mix-due-undeclared-peanut",
    "source": "US FDA",
    "topic": "Food recall",
    "date": "2026-12-07T05:00:00.000Z"
@@ -128,7 +142,7 @@
    "date": "2026-12-04T14:30:00.000Z"
   },
   {
-   "title": "BLUE CHIP GROUP ISSUES ALLERGY ALERT ON UNDECLARED WHEAT IN AUGASON FARMS VEGETABLE MEDLEY",
+   "title": "Blue Chip Group Issues Allergy Alert on Undeclared Wheat in Augason Farms Vegetable Medley",
    "link": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/blue-chip-group-issues-allergy-alert-undeclared-wheat-augason-farms-vegetable-medley",
    "source": "US FDA",
    "topic": "Food recall",
