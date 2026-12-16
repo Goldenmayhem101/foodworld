@@ -55,7 +55,7 @@ ${o.noindex ? '' : adHtml()}
 <div class="fg">
 <div><a class="logo" href="/"><b aria-hidden="true"><i class="icon-${cfg.icon}"></i></b><span>${cfg.logoHtml}</span></a><p style="max-width:36ch;margin:0">${esc(cfg.tagline)}</p></div>
 <div><h5>Explore</h5><ul>${cfg.nav.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-<div><h5>Site</h5><ul><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
+<div><h5>Site</h5><ul><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
 </div>
 <div class="legal"><p>${cfg.disclaimer}</p><span>&copy; 2026 ${esc(cfg.name)}</span></div>
 </div></footer>

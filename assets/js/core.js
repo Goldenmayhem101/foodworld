@@ -40,7 +40,7 @@
   // card builder (used by list pages)
   api.card = function (it) {
     return '<article class="card"><button class="favbtn" data-slug="' + esc(it.slug) + '" aria-pressed="false"></button>' +
-      (it.tile ? '<div class="tile" style="--h:' + esc(it.hue || '') + '" aria-hidden="true"><i class="icon-' + it.tile + '"></i></div>' : '') +
+      (it.tile ? '<div class="tile" style="--h:' + esc(it.hue || '') + '" aria-hidden="true"><i class="icon-' + it.tile + '"></i>' + (it.img ? '<img class="ph" src="' + esc(it.img) + '" alt="" loading="lazy">' : '') + '</div>' : '') +
       '<a class="cl" href="' + P + it.url + '"><span class="badge">' + esc(it.cat) + '</span><h3>' + esc(it.title) + '</h3><p>' + esc(it.desc || '') + '</p>' +
       (it.meta ? '<div class="meta">' + it.meta + '</div>' : '') + '</a></article>';
   };
