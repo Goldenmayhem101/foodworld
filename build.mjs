@@ -1,5 +1,6 @@
 // FoodWorld static site generator. Run: node build.mjs
 import { makeSite, esc } from './lib.mjs';
+import { liveSection, livePage } from './live.mjs';
 import { recipes as RAW, CUISINES, EMOJI } from './data/recipes.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +11,8 @@ const cfg = {
   root, origin: ORIGIN, name: 'FoodWorld', key: 'fw', themeColor: '#d9600f', icon: 'chef-hat', fonts: 'family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800',
   logoHtml: 'Food<em>World</em>', searchPlaceholder: 'Search recipes or ingredients',
   tagline: 'Simple world recipes with honest food-safety notes.',
-  disclaimer: 'Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs.',
-  nav: [{ href: '/recipes/', label: 'Recipes' }, { href: '/kitchen/', label: "What's in my kitchen?" }, { href: '/shopping-list/', label: 'Shopping list' }, { href: '/favorites/', label: 'Favorites' }],
+  disclaimer: 'Cooking times are guides; always use a food thermometer for meat, poultry and fish. Recipes list common allergens where relevant but check labels for your own needs. Headlines on the Fresh page are pulled automatically from other publishers\' feeds and are not checked by FoodWorld.',
+  nav: [{ href: '/latest/', label: 'Fresh' }, { href: '/recipes/', label: 'Recipes' }, { href: '/kitchen/', label: "What's in my kitchen?" }, { href: '/shopping-list/', label: 'Shopping list' }, { href: '/favorites/', label: 'Favorites' }],
   analytics: process.env.ANALYTICS || '',
 };
 const site = makeSite(cfg);
@@ -47,6 +48,7 @@ site.out('index.html', site.shell({
 </div></div></section>
 <section class="block"><div class="wrap"><div class="sh"><div><h2>Popular right now</h2><p>Good places to start.</p></div><a href="/recipes/">All ${recipes.length} recipes <i class="icon-arrow-right" aria-hidden="true"></i></a></div><div class="grid">${featured.map(i => staticCard(recipes[i], i)).join('')}</div></div></section>
 <section class="block"><div class="wrap"><div class="sh"><div><h2>Cuisines</h2><p>Pick a kitchen.</p></div></div><div class="cats cz">${CUISINES.map(c => `<a class="cat" style="--h:${LOOK[c][1]}" href="/recipes/?c=${c}"><span class="ic"><i class="icon-${LOOK[c][0]}" aria-hidden="true"></i></span><b>${c}</b><small>${recipes.filter(r => r.cuisine === c).length} recipes</small></a>`).join('')}</div></div></section>
+${liveSection("Fresh from food blogs and recalls", "Updated automatically. Links open the original site.")}
 <section class="block hidden"><div class="wrap"><div class="sh"><h2>Recently viewed</h2></div><div class="grid" id="recent"></div></div></section>
 <section class="block"><div class="wrap why"><div><i class="icon-list-checks" aria-hidden="true"></i><b>Clear steps</b><p>Quantities, times and numbered steps, with storage advice on every recipe.</p></div><div><i class="icon-smartphone" aria-hidden="true"></i><b>Built for phones</b><p>Light pages that stay readable while you cook, with tick-off ingredients.</p></div><div><i class="icon-lock" aria-hidden="true"></i><b>No account</b><p>Favorites and lists are saved in your own browser.</p></div></div></section>`, scripts: ['/assets/js/app.js'],
 }));
@@ -108,5 +110,6 @@ simple('/about/', 'About FoodWorld', 'About FoodWorld and how its recipes are wr
 simple('/privacy/', 'Privacy', 'FoodWorld privacy information.', `<h1>Privacy</h1><p>FoodWorld does not ask you to create an account. Your favorites, shopping list, kitchen ingredients and theme choice are stored in your own browser (local storage) and are not sent to our servers.</p><p>The site may use privacy-friendly, cookieless analytics to count visits. If advertising or affiliate links are added in future, this page will be updated first.</p>`);
 site.out('404.html', site.shell({ url: '/404.html', noindex: true, title: 'Page not found | FoodWorld', desc: 'Page not found.', body: `<div class="wrap" style="padding:60px 18px;text-align:center"><h1>That page is not on the menu</h1><p><a class="btn" href="/recipes/">Browse recipes</a></p></div>` }));
 
+livePage(site, cfg.name, "Fresh from food blogs and recalls", "New recipes from established food blogs and food recall notices from the US FDA, pulled in automatically. Each link opens the original publisher.");
 site.finish();
 console.log(`FoodWorld: ${recipes.length} recipes, ${site.pages.length} indexable pages`);

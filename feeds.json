@@ -1,0 +1,27 @@
+{
+ "perFeed": 8,
+ "max": 60,
+ "maxDays": 45,
+ "feeds": [
+  {
+   "source": "US FDA",
+   "topic": "Food recall",
+   "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/food-safety-recalls/rss.xml"
+  },
+  {
+   "source": "Budget Bytes",
+   "topic": "Recipe",
+   "url": "https://www.budgetbytes.com/feed/"
+  },
+  {
+   "source": "RecipeTin Eats",
+   "topic": "Recipe",
+   "url": "https://www.recipetineats.com/feed/"
+  },
+  {
+   "source": "Smitten Kitchen",
+   "topic": "Recipe",
+   "url": "https://smittenkitchen.com/feed/"
+  }
+ ]
+}
